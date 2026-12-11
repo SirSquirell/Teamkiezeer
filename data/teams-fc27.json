@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "game": "FC 27",
  "note": "Clubs en competities komen van EA. Sterren: EA-lijst of gemeten waar online te vinden, anders berekend uit EA's spelersratings. Landenteams: mannen op gemeten team-OVR uit de gamedatabase, vrouwen nog niet.",
- "generatedAt": "2026-12-10T21:44:34Z",
+ "generatedAt": "2026-12-11T22:44:20Z",
  "leagues": [
   {
    "id": "bel.1",
@@ -597,8 +597,8 @@
    "secondaryColor": "#FFFFFF"
   },
   {
-   "id": "bel.waasland-beveren",
-   "name": "Waasland-Beveren",
+   "id": "bel.sk-beveren",
+   "name": "SK Beveren",
    "kind": "club",
    "womens": false,
    "starRating": 2.5,
