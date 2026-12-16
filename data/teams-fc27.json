@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "game": "FC 27",
  "note": "Clubs en competities komen van EA. Sterren: EA-lijst of gemeten waar online te vinden, anders berekend uit EA's spelersratings. Landenteams: mannen op gemeten team-OVR uit de gamedatabase, vrouwen nog niet.",
- "generatedAt": "2026-12-16T01:49:50Z",
+ "generatedAt": "2026-12-16T16:35:26Z",
  "leagues": [
   {
    "id": "bel.1",
@@ -9042,8 +9042,8 @@
    "leagueName": "Ligue 2",
    "countryCode": "FRA",
    "crestURL": "https://drop-assets.ea.com/images/6nfAo2NkfbS5Zbam9DTYVe/a99ae39a57b172d6679b80eda56297d7/l1805.png",
-   "primaryColor": null,
-   "secondaryColor": null
+   "primaryColor": "#00499D",
+   "secondaryColor": "#FFFFFF"
   },
   {
    "id": "fra.laval-mfc",
