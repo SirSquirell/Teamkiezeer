@@ -59,6 +59,14 @@ function mergeStand(local, remote, opties){
   return { matches, duos: normDuos(remote.duos, local.duos), deleted };
 }
 const standDoc = s => JSON.stringify({ matches: s.matches, duos: s.duos, deleted: s.deleted });
-const EM = { matchKey, normMatch, normMatches, normDeleted, normDuos, mergeStand, standDoc, MAX_MATCHES };
+/* Een competitie die nog nooit in beeld was gaat aan; wat de speler zelf
+   uitzette blijft uit. Staat er voor deze titel niets aan, dan gaat alles aan. */
+function nieuweLeagues({ whitelist, gezien }, ids){
+  const bekend = new Set(gezien);
+  let aan = [...new Set([...whitelist, ...ids.filter(id => !bekend.has(id))])];
+  if (!ids.some(id => aan.includes(id))) aan = [...new Set([...aan, ...ids])];
+  return { whitelist: aan, gezien: [...new Set([...gezien, ...ids])] };
+}
+const EM = { matchKey, normMatch, normMatches, normDeleted, normDuos, mergeStand, standDoc, nieuweLeagues, MAX_MATCHES };
 if (typeof module === "object" && module.exports) module.exports = EM; else root.EM = EM;
 })(globalThis);

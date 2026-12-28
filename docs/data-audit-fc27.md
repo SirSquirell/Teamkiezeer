@@ -45,3 +45,13 @@ Open punten:
 ## Uitbreiden
 
 Meer clubs van `model` naar `ovr-gemeten` brengen: per club de FC 27-OVR opzoeken (zoekterm "<club> FC 27 career mode overall rating cmtracker" werkt het best) en in `stars-fc27.json` zetten met `basis: ovr-gemeten` en de bron.
+
+## Controle 2026-12-28
+
+Alle 805 teams in FC 27 en 705 in FC 26 nagelopen.
+
+- **Logo's:** alle 1.396 logo-adressen opgehaald. FC 27: allemaal goed, het EA-id in elk logo hoort bij de club. FC 26: vier foute en 28 ontbrekende, hersteld in `pipeline/overrides.json`. Vijf daarvan bestaan alleen als plaatje van 30 px (Volendam, Winterthur, DUX Logroño, IFK Värnamo, Meizhou Hakka). United Tigers (India) houdt het lege schild van de bron.
+- **Namen:** EA laat bij zeven clubs een letter met accent weg; hersteld in `pipeline/overrides-fc27.json`. Het id blijft zoals het was, zodat gespeelde matches hun club terugvinden.
+- **Sterren FC 27:** gelijk aan `stars-fc27.json`. Vier teams wijken bewust af van de sterrengrens, met een in-game of EA-bron: VfL Wolfsburg, Bayern (v), Atlético (v) en Washington Spirit (v).
+- **Ratings FC 27:** gemiddeld 0,4 punt verschil met de wekelijkse meting op EA's spelersratings. Alleen in de Liga MX loopt het op tot 3 à 4 punten (Tigres, Santos Laguna, Monterrey, León); daar gelden de sterren uit de game.
+- **FC 26:** 29 clubs hebben geen squad rating en kunnen dus nooit vallen. De bron levert hem niet.

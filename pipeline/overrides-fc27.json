@@ -8,5 +8,55 @@
     "(v), Inter) zijn weg: de bron heeft ze ingehaald of het team heet anders.",
     "Een in-game steekproef (2026-10-16) bevestigde de bronwaarden."
   ],
-  "overrides": []
+  "overrides": [
+    {
+      "id": "sam.alianza-atltico",
+      "name": "Alianza Atlético",
+      "reason": "EA laat de letter met accent weg ('Alianza Atltico')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sam.macar",
+      "name": "Macará",
+      "reason": "EA laat de letter met accent weg ('Macar')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "mex.quertaro-fc",
+      "name": "Querétaro FC",
+      "reason": "EA laat de letter met accent weg ('Quertaro FC')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "mex.club-len",
+      "name": "Club León",
+      "reason": "EA laat de letter met accent weg ('Club Len')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "mex.atltico-de-sl",
+      "name": "Atlético de SL",
+      "reason": "EA laat de letter met accent weg ('Atltico de SL')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "mex.fc-jurez",
+      "name": "FC Juárez",
+      "reason": "EA laat de letter met accent weg ('FC Jurez')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "row.bk-hcken-w",
+      "name": "BK Häcken",
+      "reason": "EA laat de letter met accent weg ('BK Hcken')",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-28"
+    }
+  ]
 }

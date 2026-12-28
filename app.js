@@ -30,11 +30,11 @@ const store = {
   del(k){ try{ localStorage.removeItem(k); }catch{} },
 };
 
-const APP_VERSION = "0.04.3";   // bump bij elke release; historie in CHANGELOG.md
+const APP_VERSION = "0.05.0";   // bump bij elke release; historie in CHANGELOG.md
 
 const DEFAULT_WHITELIST = DATA.leagues.map(l => l.id);   // klantwens: alles standaard aan
 const defaults = () => ({ cooldown:6, pinned:4, kind:"mixed", womens:false,
-                          whitelist:[...DEFAULT_WHITELIST], haptics:true,
+                          whitelist:[...DEFAULT_WHITELIST], gezien:[...DEFAULT_WHITELIST], haptics:true,
                           game:GAMES[0].id });
 
 /* rules6: het herhaalfilter telt nu élke trekking en staat standaard op 6.
@@ -47,6 +47,7 @@ store.del("rules5");
 // de app niet op een 404 laten hangen.
 if (!GAMES.some(g => g.id === rules.game)) rules.game = GAMES[0].id;
 if (!Array.isArray(rules.whitelist) || !rules.whitelist.length) rules.whitelist = [...DEFAULT_WHITELIST];
+if (!Array.isArray(rules.gezien)) rules.gezien = [...DEFAULT_WHITELIST];
 
 let duos = EM.normDuos(store.get("duos", null), { a:"W/M", b:"J/J" });
 let matches = store.get("matches", null);          // persistent, alleen gekozen eindmatches
@@ -180,7 +181,8 @@ function crestNode(t){
   if (!t.crestURL) return wrap;
   const img = document.createElement("img");
   img.alt = ""; img.loading = "eager"; img.decoding = "async";
-  img.addEventListener("load", () => { img.classList.add("on"); wrap.classList.add("ok"); });
+  // Een paar FC 26-logo's bestaan alleen als plaatje van 30px; die niet opblazen.
+  img.addEventListener("load", () => { img.classList.toggle("klein", img.naturalWidth > 0 && img.naturalWidth < 64); img.classList.add("on"); wrap.classList.add("ok"); });
   img.addEventListener("error", () => img.remove());
   img.src = t.crestURL;
   wrap.appendChild(img);
@@ -300,20 +302,16 @@ function showFair(r){
   $("mA").style.left = pa + "%";
   $("mB").style.left = pb + "%";
   $("mB").hidden = same;
-  // Bij Δ0 vallen de markers samen: één marker, half blauw half amber, één label.
-  // Bij Δ0 vallen de markers samen. Eén marker, geen duokleur:
-  // duokleuren bestaan alleen in de Stand.
-  $("mA").style.boxShadow = same
-    ? "0 0 0 3px var(--accent), 0 2px 6px rgba(0,0,0,.6)"
-    : "";
+  // Bij verschil 0 vallen de markers samen: één marker, één label.
   $("mAv").textContent = r.a.squadRating;
   $("mBv").textContent = same ? "" : r.b.squadRating;
   $("fgap").style.left = Math.min(pa, pb) + "%";
   $("fgap").style.width = Math.abs(pb - pa) + "%";
-  $("fWord").textContent = verdictWord(r.delta);
-  $("fDelta").textContent = "verschil " + r.delta;
+  const woord = verdictWord(r.delta);
+  $("fWord").textContent = woord[0].toUpperCase() + woord.slice(1) + ".";
+  $("fDelta").textContent = `Verschil ${r.delta}, allebei ${r.a.starRating.toLocaleString("nl")} ${r.a.starRating === 1 ? "ster" : "sterren"}`;
   $("fRelax").hidden = !r.relax.length;
-  $("fRelax").textContent = r.relax.join(", ");
+  $("fRelax").textContent = r.relax.join(", ").replace(/^./, c => c.toUpperCase());
   $("fair").classList.add("show");
   $("pickRow").hidden = false;
   $("pickBtn").textContent = "Kies als eindmatch";
@@ -345,7 +343,7 @@ function setSpinning(on){
   const b = $("draw");
   b.textContent = on ? "Overslaan" : "Draw";
   b.classList.toggle("spinning", on);
-  $("skipHint").textContent = on ? "tik om over te slaan" : "";
+  $("skipHint").textContent = on ? "Even schudden. Tik om over te slaan." : "";
 }
 
 async function ceremony(r, pool){
@@ -435,13 +433,13 @@ function doDraw(){
     $("vs").classList.remove("show");
     $("stageNote").hidden = false;
     $("stageNote").innerHTML =
-      `<b style="color:var(--danger)">${esc(r.error)}</b><br>` +
-      `<span style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
+      `<b>${esc(r.error)}</b>` +
+      `<span class="fixes">
          <button class="pick" id="fixStar">Elke ster oké</button>
          <button class="pick" id="fixLeagues">Leagues aanzetten</button>
        </span>`;
     $("fixStar").onclick = () => { rules.pinned = null; saveRules(); syncFilters(); doDraw(); };
-    $("fixLeagues").onclick = () => { openSheet("sheetStand", true); openSheet("sheetFilters"); $("lgToggle").click(); };
+    $("fixLeagues").onclick = () => { openSheet("sheetFilters"); if ($("lgList").hidden) $("lgToggle").click(); };
     return;
   }
   rolls.unshift({ ts:Date.now(), aid:r.a.id, bid:r.b.id, an:r.a.name, bn:r.b.name,
@@ -468,9 +466,7 @@ $("pickBtn").addEventListener("click", () => {
 });
 $("dropFinal").addEventListener("click", () => { pending = null; savePending(); renderFinal(); });
 $("openScore").addEventListener("click", () => {
-  document.body.classList.add("scoring");
-  $("scoreBlock").hidden = false; $("openScore").hidden = true; $("fMid").hidden = true;
-  $("sA").focus();
+  openSheet("sheetScore");
 });
 document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
   const [id, d] = b.dataset.s.split(":");
@@ -481,7 +477,7 @@ $("saveScore").addEventListener("click", () => {
   if (!pending) return;
   if (!pending.chair){
     $("chair").classList.add("err"); $("chairErr").hidden = false;
-    $("chairBtns").scrollIntoView({ block:"nearest", behavior:"smooth" });
+    $("chairErr").scrollIntoView({ block:"nearest", behavior:"smooth" });
     return;
   }
   pending.sa = Math.max(0, Math.min(99, Math.round(Number($("sA").value) || 0)));
@@ -489,20 +485,20 @@ $("saveScore").addEventListener("click", () => {
   matches.unshift(pending);
   saveMatches(); syncPush();
   pending = null; savePending();
+  closeSheet("sheetScore");
   renderFinal(); renderStand();
   buzz([12,60,12]);
   toast("Score opgeslagen");
 });
 
 function renderFinal(){
-  document.body.classList.remove("scoring");
   const f = $("final");
   f.hidden = !pending;
-  $("pendingDot").hidden = !pending;
   if (!pending) return;
-  $("fWhoA").textContent = duos.a; $("fClubA").textContent = pending.an;
-  $("fWhoB").textContent = duos.b; $("fClubB").textContent = pending.bn;
-  $("scoreBlock").hidden = true; $("openScore").hidden = false; $("fMid").hidden = false;
+  for (const v of ["f", "s"]){
+    $(v + "WhoA").textContent = duos.a; $(v + "ClubA").textContent = pending.an;
+    $(v + "WhoB").textContent = duos.b; $(v + "ClubB").textContent = pending.bn;
+  }
   $("chair").classList.remove("err"); $("chairErr").hidden = true;
   $("sA").value = pending.sa; $("sB").value = pending.sb;
   const wrap = $("chairBtns"); wrap.innerHTML = "";
@@ -579,7 +575,9 @@ document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click"
 }));
 $("resetRules").addEventListener("click", () => {
   const vorigeTitel = rules.game;
-  rules = defaults(); saveRules(); syncFilters(); renderLeagues();
+  rules = defaults();
+  Object.assign(rules, EM.nieuweLeagues(rules, DATA.leagues.map(l => l.id)));
+  saveRules(); syncFilters(); renderLeagues();
   // Terugzetten kan ook de titel terugzetten; dan moet de dataset mee, anders
   // wijst de knop naar FC 27 terwijl de oude set nog in het geheugen staat.
   if (rules.game !== vorigeTitel) loadGame(rules.game);
@@ -602,9 +600,9 @@ function renderLeagues(){
     if (!list.length) continue;
     const box = document.createElement("div"); box.className = "lgtier";
     const head = document.createElement("div"); head.className = "head";
-    const lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = name;
+    const lbl = document.createElement("span"); lbl.className = "kop"; lbl.textContent = name;
     const all = document.createElement("button");
-    all.className = "btn"; all.style.minHeight = "44px"; all.style.padding = "0 14px";
+    all.className = "btn";
     const on = list.every(l => rules.whitelist.includes(l.id));
     all.textContent = on ? "Alles uit" : "Alles aan";
     all.onclick = () => {
@@ -650,12 +648,7 @@ function renderStand(){
   }
   $("h2hA").textContent = wa; $("h2hB").textContent = wb;
 
-  const form = $("form"); form.innerHTML = "";
-  for (const m of played.slice(0, 8).reverse()){
-    const i = document.createElement("i");
-    i.style.background = m.sa > m.sb ? "var(--duo-a)" : m.sb > m.sa ? "var(--duo-b)" : "var(--edge)";
-    form.appendChild(i);
-  }
+  for (const id of ["h2hA", "h2hB"]) $(id).classList.toggle("lang", Math.max(wa, wb) > 99);
 
   const gpm = played.length ? ((ga + gb) / played.length).toFixed(1).replace(".", ",") : "0,0";
   $("kpis").innerHTML = [
@@ -664,20 +657,22 @@ function renderStand(){
     [String(dr), dr === 1 ? "gelijkspel" : "gelijkspelen"],
   ].map(([v, k]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join("");
 
+  // Omhoog is winst voor duo links, omlaag voor duo rechts.
   const bars = $("bars"); bars.innerHTML = "";
   const last = played.slice(0, 10).reverse();
-  const max = Math.max(1, ...last.map(m => Math.abs(m.sa - m.sb)));
+  const max = Math.max(3, ...last.map(m => Math.abs(m.sa - m.sb)));
   for (const m of last){
-    const i = document.createElement("i");
-    const d = m.sa - m.sb;
-    i.style.height = (8 + (Math.abs(d) / max) * 62) + "px";
-    i.style.background = d > 0 ? "var(--duo-a)" : d < 0 ? "var(--duo-b)" : "var(--edge)";
-    bars.appendChild(i);
+    const d = m.sa - m.sb, h = d ? Math.max(8, Math.abs(d) / max * 50) : 6;
+    const kolom = document.createElement("span"), i = document.createElement("i");
+    i.style.height = h + "px";
+    i.style.top = (d > 0 ? 52 - h : d < 0 ? 52 : 49) + "px";
+    i.style.background = d > 0 ? "var(--duo-a)" : d < 0 ? "var(--duo-b-vlak)" : "var(--gelijk)";
+    kolom.appendChild(i); bars.appendChild(kolom);
   }
-  if (!last.length) bars.innerHTML = '<span class="empty">Nog geen marges om te tekenen.</span>';
-  $("chartLegend").innerHTML =
-    `<span><b style="background:var(--duo-a)"></b>${esc(duos.a)}</span>
-     <span><b style="background:var(--duo-b)"></b>${esc(duos.b)}</span>`;
+  if (last.length) bars.setAttribute("role", "img"); else bars.removeAttribute("role");
+  if (last.length) bars.setAttribute("aria-label", last.map(m => m.sa === m.sb ? "gelijk"
+    : (m.sa > m.sb ? duos.a : duos.b) + " met " + Math.abs(m.sa - m.sb)).join(", "));
+  else { bars.removeAttribute("aria-label"); bars.innerHTML = '<span class="empty">Nog niks gespeeld.</span>'; }
 
   const fav = t => { const c = {}; for (const m of played){ if (m[t] == null) continue; c[m[t]] = (c[m[t]] || 0) + 1; }
     const k = Object.keys(c).sort((x,y) => c[y] - c[x])[0];
@@ -693,28 +688,28 @@ function renderStand(){
     ["Clean sheets", `${csa} · ${csb}`],
     [`Favo club ${duos.a}`, fav("an")],
     [`Favo club ${duos.b}`, fav("bn")],
-    ["Sterrating", played.length ? fav("stars").replace(/^([\d.,]+)/, (m) => m.replace(".", ",") + " ster") : "nog geen"],
+    ["Sterrating", played.length ? fav("stars").replace(/^([\d.,]+)/, (m) => m.replace(".", ",") + " sterren") : "nog geen"],
     ["'t Stoeltje", chairStats()],
   ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
   const pl = $("playedList");
   pl.innerHTML = played.length ? played.slice(0, 12).map((m, i) =>
     `<div class="mrow">
-       <span class="t">${esc(m.an)}</span>
+       <span class="t${m.sa > m.sb ? " won" : ""}">${esc(m.an)}</span>
        <span class="s">${esc(m.sa)}–${esc(m.sb)}</span>
-       <span class="t r">${esc(m.bn)}</span>
+       <span class="t r${m.sb > m.sa ? " won" : ""}">${esc(m.bn)}</span>
        <button class="x" data-del="${i}" aria-label="Match verwijderen">✕</button>
      </div>`).join("")
     : '<p class="empty">Nog geen gespeelde matches. Kies een loting als eindmatch en vul de score in.</p>';
 
   $("rollLabel").textContent = rolls.length
-    ? `ook gerold vanavond (${rolls.length})` : "nog niks gerold vanavond";
+    ? `Ook gerold vanavond (${rolls.length})` : "Nog niks gerold vanavond";
   $("rollList").innerHTML = rolls.length ? rolls.map(r =>
     `<div class="mrow">
        <span class="t">${esc(r.an)}</span>
        <span class="s">${esc(r.ar)}–${esc(r.br)}</span>
        <span class="t r">${esc(r.bn)}</span>
-       <span class="s" style="color:var(--tx-3)">Δ${esc(r.delta)}</span>
+       <span class="s">Δ${esc(r.delta)}</span>
      </div>`).join("") : '<p class="empty">Rolls van vanavond worden niet bewaard en tellen niet mee voor het herhaalfilter.</p>';
 }
 $("playedList").addEventListener("click", e => {
@@ -791,11 +786,11 @@ function lockScroll(on){
     window.scrollTo(0, scrollY);
   }
 }
-function openSheet(id, closeOnly){
+const scrimVan = id => $(id.replace("sheet", "scrim"));
+function openSheet(id){
   const sheet = $(id);
-  const scrim = $(id === "sheetFilters" ? "scrimFilters" : "scrimStand");
+  const scrim = scrimVan(id);
   const rail = id === "sheetStand" && isRail();
-  if (closeOnly){ closeSheet(id); return; }
   lastFocus = document.activeElement;
   sheet.hidden = false;
   if (!rail){ scrim.hidden = false; lockScroll(true); }
@@ -808,7 +803,7 @@ function openSheet(id, closeOnly){
 }
 function closeSheet(id){
   const sheet = $(id);
-  const scrim = $(id === "sheetFilters" ? "scrimFilters" : "scrimStand");
+  const scrim = scrimVan(id);
   if (sheet.hidden) return;
   sheet.classList.remove("open"); scrim.classList.remove("open");
   const done = () => { sheet.hidden = true; scrim.hidden = true; lockScroll(false);
@@ -816,7 +811,7 @@ function closeSheet(id){
   reduce.matches ? done() : setTimeout(done, 260);
 }
 function openSheets(){
-  return ["sheetFilters","sheetStand"].filter(id => !$(id).hidden &&
+  return ["sheetFilters","sheetScore","sheetStand"].filter(id => !$(id).hidden &&
     !(id === "sheetStand" && isRail()));
 }
 $("openFilters").addEventListener("click", () => openSheet("sheetFilters"));
@@ -942,11 +937,10 @@ async function loadGame(id){
     return false;
   }
   DATA = loaded;
-  // De leagues verschillen per titel, dus een whitelist uit de vorige set kan
-  // ids bevatten die hier niet bestaan. Filteren, en leeg = alles aan.
-  const known = new Set(DATA.leagues.map(l => l.id));
-  rules.whitelist = rules.whitelist.filter(lid => known.has(lid));
-  if (!rules.whitelist.length) rules.whitelist = DATA.leagues.map(l => l.id);
+  // De leagues verschillen per titel. Een competitie die dit toestel nog nooit
+  // zag gaat aan (klantwens: alles standaard aan); wat iemand zelf uitzette
+  // blijft uit, ook na wisselen van titel. Niets aan = alles aan.
+  Object.assign(rules, EM.nieuweLeagues(rules, DATA.leagues.map(l => l.id)));
   saveRules();
   renderMeta(); syncFilters(); renderLeagues();
   const n = DATA.teams.filter(t => t.crestURL).length;

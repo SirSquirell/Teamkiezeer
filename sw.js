@@ -9,8 +9,8 @@ const VERSION = new URL(self.location.href).searchParams.get("v") || "dev";
 const CACHE = "evenmatch-" + VERSION;
 const PRECACHE = [
   "./", "index.html", "engine.js", "app.js", "manifest.json",
-  "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.svg",
-  "fonts/archivo-400.woff2", "fonts/archivo-900.woff2",
+  "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.svg", "grogg.webp",
+  "fonts/plus-jakarta-sans.woff2",
 ];
 /* Beide datasets erbij, zodat de titelkeuze ook offline werkt. Los van
    PRECACHE omdat addAll alles-of-niets is: een dataset die net herbouwd wordt

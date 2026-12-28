@@ -4,10 +4,249 @@
     "Klopt een ster (of rating) niet in de app? Voeg hier een regel toe; de",
     "eerstvolgende build (dagelijks, of een push naar pipeline/) past hem toe op",
     "data/teams.json. Sterren zijn leidend; squadRating mag ook, maar is optioneel.",
-    "Velden: id (team-id uit data/teams.json), starRating en/of squadRating",
+    "Velden: id (team-id uit data/teams.json), starRating, squadRating, name en/of crestURL",
     "(weglaten of null = niet overschrijven), reason, source, checked (datum).",
     "De build logt elke toegepaste override, waarschuwt als een id niet meer",
     "bestaat, en meldt het als de bron is bijgetrokken zodat de regel weg kan."
   ],
-  "overrides": []
+  "overrides": [
+    {
+      "id": "fra.rc-strasbourg-alsace",
+      "crestURL": "https://drop-assets.ea.com/images/LDRahLOjtMNqPqx4JwFX0/2eb4115730e8b2e3d10bfc73c1873f6c/l76.png",
+      "reason": "bron linkt het logo van Cambridge United; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "pol.motor-lublin",
+      "crestURL": "https://drop-assets.ea.com/images/2N433L6HJf7Uu7x9E6SiJ2/0eafd2e24597f7c51ecbb689a5fa4418/l111097.png",
+      "reason": "bron linkt het logo van Zagłębie Lubin; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "tur.eyupspor",
+      "crestURL": "https://drop-assets.ea.com/images/4eaHCDrqPdb1pAlxbnERDU/5e5f3a737c16d310e031356a44348a4c/l131174.png",
+      "reason": "bron heeft alleen een leeg schild; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sau.al-khaleej",
+      "crestURL": "https://drop-assets.ea.com/images/7IqGBxl8PYlu1rn8q6x9tg/639312891b00e113b42eeb1283925a2e/l112883.png",
+      "reason": "bron heeft alleen een leeg schild; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ger.rot-weiss-essen",
+      "crestURL": "https://drop-assets.ea.com/images/2Th6M66aaOL0T4IfzQVJq6/41a108c18b4a72239c21088883c0ad05/l526.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ger.rot-weiss-essen-w",
+      "crestURL": "https://drop-assets.ea.com/images/2Th6M66aaOL0T4IfzQVJq6/41a108c18b4a72239c21088883c0ad05/l526.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "unk.le-havre",
+      "crestURL": "https://drop-assets.ea.com/images/1oveAGtipYIXQeeUJlGBOb/751814cee8991fcf1d269012e4ee587c/l1738.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "bel.kv-westerlo",
+      "crestURL": "https://drop-assets.ea.com/images/6AFmFQIvLM0KDElTMefwTl/f9689bd4bcd554084d3895714b9dcf11/l681.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "por.estoril",
+      "crestURL": "https://drop-assets.ea.com/images/6Mkmab5k7Bjg1ce4qlnGzz/070ac3a13b435d547652a299f659a8dc/l10020.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "usa.charlotte-fc",
+      "crestURL": "https://drop-assets.ea.com/images/1ZrooliBcSgSKTcm20Xnhc/dee71950ff568fe6b62eabb83e77361a/l114640.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "arg.barracas-central",
+      "crestURL": "https://drop-assets.ea.com/images/2eM9IuExK8vlMzogqyU0zR/586c74d9c41d5b77d2708bbb77cdf65d/l113044.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "por.arouca",
+      "crestURL": "https://drop-assets.ea.com/images/2D8EENLS2b4xXMP4KIJ7Cs/dbb8485a4de8fb254acc4107d38816bf/l112513.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "por.casa-pia",
+      "crestURL": "https://drop-assets.ea.com/images/67fLlQppvKfhZgnb0E1OYx/74fc532d0e6a1aefbfd15383487de845/l114510.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "usa.st-louis-city-fc",
+      "crestURL": "https://drop-assets.ea.com/images/46Ond52kRvNL8rPyoKD0kD/4233aac80e7370ac21144b5e20fae5ae/l113018.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ger.sv-elversberg",
+      "crestURL": "https://drop-assets.ea.com/images/5DSoWNeL0fZHvTbo9XDZDZ/f7b45ab7e8902c94a639388539d21f42/l580.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "fra.laval-mfc",
+      "crestURL": "https://drop-assets.ea.com/images/6wGVJ7S3VJsZyZCEDKgsX0/2732f1279d8e6dd35d03705dac6e6603/l1814.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "pol.widzew-odz",
+      "crestURL": "https://drop-assets.ea.com/images/1iwLTS2HPkiEWtgMXA9oXb/8943ec1c1c389b6619062751de0c9d16/l301.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rou.universitatea-cluj",
+      "crestURL": "https://drop-assets.ea.com/images/2wTDP51qH7ccqO9A0k26i3/3512c1bb9a043d1e8c4bef46efb0ba8e/l110751.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chn.chengdu-rongcheng",
+      "crestURL": "https://drop-assets.ea.com/images/7vlge6KFaxwlMuZI2DjpWQ/c40aee1bd0c7dff642ce5aed447ebce6/l116360.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "eng.stockport-county",
+      "crestURL": "https://drop-assets.ea.com/images/WeM5Vbn9wy7YX48pIZ5Ei/2297feb1f428feec11a9828bd670d603/l1931.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "fra.fc-annecy",
+      "crestURL": "https://drop-assets.ea.com/images/3FvpTwkMvkMvmMpLiu5KT4/25a65264fa4a9b1d52255845fd711be3/l131447.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ned.excelsior",
+      "crestURL": "https://drop-assets.ea.com/images/2HQ1qxjlK0W1QXgqMDWnFp/58ac25441a24c26663a1fab0d00289b1/l1971.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rou.farul-constanta",
+      "crestURL": "https://drop-assets.ea.com/images/50rGcaLNcamUQsLTnnFQ82/e89deaaa6b37443f87958324880e9fbf/l110075.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rou.fc-petrolul",
+      "crestURL": "https://drop-assets.ea.com/images/2YdUXJC33lobt1ZylNSceC/ff0ca0ab4154dbc457377ab66f7547fc/l110078.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "aus.auckland-fc",
+      "crestURL": "https://drop-assets.ea.com/images/898JOmXFEIUGZBmHqFrRt/07781d6e1a3b743d77c85d38d4f77998/l131739.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chn.wuhan-3-towns",
+      "crestURL": "https://drop-assets.ea.com/images/5CMIb6XQJg96WtaoowbiW2/9513f7596deb805d8423f783f479ce22/l116361.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chn.zhejiang-pro",
+      "crestURL": "https://drop-assets.ea.com/images/4quymQ8qVC9nYkaBI7mcvD/03915dc527cc522b59cc4c9ef6993300/l112163.png",
+      "reason": "grote logo bij de bron geeft 404; EA-logo gebruikt",
+      "source": "EA FC 27-ratingsite",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ned.fc-volendam",
+      "crestURL": "https://fifauteam.com/images/teams/small/Volendam.webp",
+      "reason": "grote logo bij de bron geeft 404 en de club zit niet in FC 27; kleine variant",
+      "source": "fifauteam.com",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sui.fc-winterthur",
+      "crestURL": "https://fifauteam.com/images/teams/small/Winterthur.webp",
+      "reason": "grote logo bij de bron geeft 404 en de club zit niet in FC 27; kleine variant",
+      "source": "fifauteam.com",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "esp.dux-logrono-w",
+      "crestURL": "https://fifauteam.com/images/teams/small/Logrono.webp",
+      "reason": "grote logo bij de bron geeft 404 en de club zit niet in FC 27; kleine variant",
+      "source": "fifauteam.com",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "swe.ifk-varnamo",
+      "crestURL": "https://fifauteam.com/images/teams/small/Varnamo.webp",
+      "reason": "grote logo bij de bron geeft 404 en de club zit niet in FC 27; kleine variant",
+      "source": "fifauteam.com",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chn.meizhou-hakka",
+      "crestURL": "https://fifauteam.com/images/teams/small/Hakka.webp",
+      "reason": "grote logo bij de bron geeft 404 en de club zit niet in FC 27; kleine variant",
+      "source": "fifauteam.com",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "esp.villareal",
+      "name": "Villarreal",
+      "reason": "spelfout bij de bron",
+      "source": "clubnaam",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chn.quingdao-hainiu",
+      "name": "Qingdao Hainiu",
+      "reason": "spelfout bij de bron",
+      "source": "clubnaam",
+      "checked": "2026-12-28"
+    }
+  ]
 }

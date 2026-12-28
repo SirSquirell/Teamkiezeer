@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "game": "FC 27",
- "note": "Clubs en competities komen van EA. Sterren: EA-lijst of gemeten waar online te vinden, anders berekend uit EA's spelersratings. Landenteams: mannen op gemeten team-OVR uit de gamedatabase, vrouwen nog niet.",
+ "note": "",
  "generatedAt": "2026-12-27T12:27:43Z",
  "leagues": [
   {
@@ -3233,7 +3233,7 @@
   },
   {
    "id": "sam.alianza-atltico",
-   "name": "Alianza Atltico",
+   "name": "Alianza Atlético",
    "kind": "club",
    "womens": false,
    "starRating": 2.5,
@@ -3301,7 +3301,7 @@
   },
   {
    "id": "sam.macar",
-   "name": "Macar",
+   "name": "Macará",
    "kind": "club",
    "womens": false,
    "starRating": 2.5,
@@ -7500,7 +7500,7 @@
   },
   {
    "id": "mex.quertaro-fc",
-   "name": "Quertaro FC",
+   "name": "Querétaro FC",
    "kind": "club",
    "womens": false,
    "starRating": 3.0,
@@ -7534,7 +7534,7 @@
   },
   {
    "id": "mex.club-len",
-   "name": "Club Len",
+   "name": "Club León",
    "kind": "club",
    "womens": false,
    "starRating": 3.5,
@@ -7568,7 +7568,7 @@
   },
   {
    "id": "mex.atltico-de-sl",
-   "name": "Atltico de SL",
+   "name": "Atlético de SL",
    "kind": "club",
    "womens": false,
    "starRating": 3.0,
@@ -7585,7 +7585,7 @@
   },
   {
    "id": "mex.fc-jurez",
-   "name": "FC Jurez",
+   "name": "FC Juárez",
    "kind": "club",
    "womens": false,
    "starRating": 3.0,
@@ -13042,7 +13042,7 @@
   },
   {
    "id": "row.bk-hcken-w",
-   "name": "BK Hcken",
+   "name": "BK Häcken",
    "kind": "club",
    "womens": true,
    "starRating": 3.5,

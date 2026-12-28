@@ -5,6 +5,22 @@ fixes. De webapp toont zijn versie onderin de Filters-sheet; de iOS-app
 volgt hetzelfde nummer via `MARKETING_VERSION` in het Xcode-project.
 Releasen = versie bumpen op beide plekken + regel hieronder + push naar main.
 
+## 0.05.0 — 2026-12-28
+
+- **Nieuwe stijl, die van prulwerk.nl.** Lichtgroen, Plus Jakarta Sans en Grogg die
+  het oordeel vertelt. De spelerskaarten blijven donker, met metaal naar de sterrating.
+  De score van de eindmatch heeft een eigen scherm en de marges in de Stand wijzen omhoog
+  of omlaag. Alleen de webapp; de iOS-app volgt het versienummer.
+- **Competities die stil uit stonden.** De standaardkeuze kwam uit de ingebakken
+  FC 26-set, dus de acht competities die alleen FC 27 heeft (Liga MX, Libertadores,
+  Sudamericana, Oostenrijk, Rest of World, WSL, Arkema) stonden uit: 129 clubs. Een
+  competitie die een toestel nog nooit zag gaat nu aan; wat je zelf uitzet blijft uit.
+- **Logo's FC 26.** Strasbourg had het logo van Cambridge United en Motor Lublin dat van
+  Zagłębie Lubin; Eyüpspor en Al Khaleej hadden een leeg schild en 28 teams geen logo.
+- **Namen.** Zeven FC 27-clubs misten een letter met accent (Club León, Querétaro, FC
+  Juárez, Atlético de SL, Alianza Atlético, Macará, BK Häcken); in FC 26 zijn Villarreal
+  en Qingdao Hainiu goed gespeld.
+
 ## 0.04.3 — 2026-11-11
 
 - **De footer linkt terug naar prulwerk.nl.** Even Match stond op de indexpagina,

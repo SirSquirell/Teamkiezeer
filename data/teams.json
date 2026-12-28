@@ -1069,7 +1069,7 @@
   },
   {
    "id": "esp.villareal",
-   "name": "Villareal",
+   "name": "Villarreal",
    "kind": "club",
    "womens": false,
    "starRating": 4.0,
@@ -2338,7 +2338,7 @@
    "leagueId": "fra.1",
    "leagueName": "Ligue 1",
    "countryCode": "FRA",
-   "crestURL": "https://fifauteam.com/images/teams/Cambridge.webp",
+   "crestURL": "https://drop-assets.ea.com/images/LDRahLOjtMNqPqx4JwFX0/2eb4115730e8b2e3d10bfc73c1873f6c/l76.png",
    "primaryColor": "#B99640",
    "secondaryColor": "#FFFFFF"
   },
@@ -2797,7 +2797,7 @@
    "leagueId": "ger.w1",
    "leagueName": "Frauen-Bundesliga",
    "countryCode": "GER",
-   "crestURL": "https://fifauteam.com/images/teams/Essen.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2Th6M66aaOL0T4IfzQVJq6/41a108c18b4a72239c21088883c0ad05/l526.png",
    "primaryColor": "#F00101",
    "secondaryColor": "#FFFFFF"
   },
@@ -3324,7 +3324,7 @@
    "leagueId": null,
    "leagueName": null,
    "countryCode": null,
-   "crestURL": "https://fifauteam.com/images/teams/LeHavre.webp",
+   "crestURL": "https://drop-assets.ea.com/images/1oveAGtipYIXQeeUJlGBOb/751814cee8991fcf1d269012e4ee587c/l1738.png",
    "primaryColor": null,
    "secondaryColor": null
   },
@@ -3749,7 +3749,7 @@
    "leagueId": "tur.1",
    "leagueName": "Süper Lig",
    "countryCode": "TUR",
-   "crestURL": "https://fifauteam.com/images/teams/Default.webp",
+   "crestURL": "https://drop-assets.ea.com/images/4eaHCDrqPdb1pAlxbnERDU/5e5f3a737c16d310e031356a44348a4c/l131174.png",
    "primaryColor": null,
    "secondaryColor": null
   },
@@ -3953,7 +3953,7 @@
    "leagueId": "bel.1",
    "leagueName": "Pro League",
    "countryCode": "BEL",
-   "crestURL": "https://fifauteam.com/images/teams/Westerlo.webp",
+   "crestURL": "https://drop-assets.ea.com/images/6AFmFQIvLM0KDElTMefwTl/f9689bd4bcd554084d3895714b9dcf11/l681.png",
    "primaryColor": "#C25F13",
    "secondaryColor": "#FFFFFF"
   },
@@ -4310,7 +4310,7 @@
    "leagueId": "por.1",
    "leagueName": "Primeira Liga",
    "countryCode": "POR",
-   "crestURL": "https://fifauteam.com/images/teams/Estoril.webp",
+   "crestURL": "https://drop-assets.ea.com/images/6Mkmab5k7Bjg1ce4qlnGzz/070ac3a13b435d547652a299f659a8dc/l10020.png",
    "primaryColor": "#F1FF36",
    "secondaryColor": "#101010"
   },
@@ -4514,7 +4514,7 @@
    "leagueId": "usa.1",
    "leagueName": "MLS",
    "countryCode": "USA",
-   "crestURL": "https://fifauteam.com/images/teams/Charlotte.webp",
+   "crestURL": "https://drop-assets.ea.com/images/1ZrooliBcSgSKTcm20Xnhc/dee71950ff568fe6b62eabb83e77361a/l114640.png",
    "primaryColor": "#1788D0",
    "secondaryColor": "#FFFFFF"
   },
@@ -4701,7 +4701,7 @@
    "leagueId": "arg.1",
    "leagueName": "Liga Profesional",
    "countryCode": "ARG",
-   "crestURL": "https://fifauteam.com/images/teams/BarracasCentral.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2eM9IuExK8vlMzogqyU0zR/586c74d9c41d5b77d2708bbb77cdf65d/l113044.png",
    "primaryColor": "#DD363C",
    "secondaryColor": "#FFFFFF"
   },
@@ -5211,7 +5211,7 @@
    "leagueId": "por.1",
    "leagueName": "Primeira Liga",
    "countryCode": "POR",
-   "crestURL": "https://fifauteam.com/images/teams/Arouca.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2D8EENLS2b4xXMP4KIJ7Cs/dbb8485a4de8fb254acc4107d38816bf/l112513.png",
    "primaryColor": "#D0E618",
    "secondaryColor": "#101010"
   },
@@ -5228,7 +5228,7 @@
    "leagueId": "por.1",
    "leagueName": "Primeira Liga",
    "countryCode": "POR",
-   "crestURL": "https://fifauteam.com/images/teams/CasaPia.webp",
+   "crestURL": "https://drop-assets.ea.com/images/67fLlQppvKfhZgnb0E1OYx/74fc532d0e6a1aefbfd15383487de845/l114510.png",
    "primaryColor": "#BB4868",
    "secondaryColor": "#FFFFFF"
   },
@@ -5704,7 +5704,7 @@
    "leagueId": "usa.1",
    "leagueName": "MLS",
    "countryCode": "USA",
-   "crestURL": "https://fifauteam.com/images/teams/StLouisCity.webp",
+   "crestURL": "https://drop-assets.ea.com/images/46Ond52kRvNL8rPyoKD0kD/4233aac80e7370ac21144b5e20fae5ae/l113018.png",
    "primaryColor": "#D10D53",
    "secondaryColor": "#FFFFFF"
   },
@@ -6027,7 +6027,7 @@
    "leagueId": "ger.2",
    "leagueName": "2. Bundesliga",
    "countryCode": "GER",
-   "crestURL": "https://fifauteam.com/images/teams/Elversberg.webp",
+   "crestURL": "https://drop-assets.ea.com/images/5DSoWNeL0fZHvTbo9XDZDZ/f7b45ab7e8902c94a639388539d21f42/l580.png",
    "primaryColor": null,
    "secondaryColor": null
   },
@@ -6775,7 +6775,7 @@
    "leagueId": "fra.2",
    "leagueName": "Ligue 2",
    "countryCode": "FRA",
-   "crestURL": "https://fifauteam.com/images/teams/Laval.webp",
+   "crestURL": "https://drop-assets.ea.com/images/6wGVJ7S3VJsZyZCEDKgsX0/2732f1279d8e6dd35d03705dac6e6603/l1814.png",
    "primaryColor": "#EB6608",
    "secondaryColor": "#FFFFFF"
   },
@@ -7030,7 +7030,7 @@
    "leagueId": "pol.1",
    "leagueName": "Ekstraklasa",
    "countryCode": "POL",
-   "crestURL": "https://fifauteam.com/images/teams/WidzewLodz.webp",
+   "crestURL": "https://drop-assets.ea.com/images/1iwLTS2HPkiEWtgMXA9oXb/8943ec1c1c389b6619062751de0c9d16/l301.png",
    "primaryColor": "#C1201D",
    "secondaryColor": "#FFFFFF"
   },
@@ -7098,7 +7098,7 @@
    "leagueId": "rou.1",
    "leagueName": "Liga I",
    "countryCode": "ROU",
-   "crestURL": "https://fifauteam.com/images/teams/UniversitateaCluj.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2wTDP51qH7ccqO9A0k26i3/3512c1bb9a043d1e8c4bef46efb0ba8e/l110751.png",
    "primaryColor": null,
    "secondaryColor": null
   },
@@ -7387,7 +7387,7 @@
    "leagueId": "chn.1",
    "leagueName": "Chinese Super League",
    "countryCode": "CHN",
-   "crestURL": "https://fifauteam.com/images/teams/Rongcheng.webp",
+   "crestURL": "https://drop-assets.ea.com/images/7vlge6KFaxwlMuZI2DjpWQ/c40aee1bd0c7dff642ce5aed447ebce6/l116360.png",
    "primaryColor": "#B40112",
    "secondaryColor": "#FFFFFF"
   },
@@ -7846,7 +7846,7 @@
    "leagueId": "pol.1",
    "leagueName": "Ekstraklasa",
    "countryCode": "POL",
-   "crestURL": "https://fifauteam.com/images/teams/Lubin.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2N433L6HJf7Uu7x9E6SiJ2/0eafd2e24597f7c51ecbb689a5fa4418/l111097.png",
    "primaryColor": "#CD7A34",
    "secondaryColor": "#FFFFFF"
   },
@@ -8067,7 +8067,7 @@
    "leagueId": "eng.3",
    "leagueName": "League One",
    "countryCode": "ENG",
-   "crestURL": "https://fifauteam.com/images/teams/Stockport.webp",
+   "crestURL": "https://drop-assets.ea.com/images/WeM5Vbn9wy7YX48pIZ5Ei/2297feb1f428feec11a9828bd670d603/l1931.png",
    "primaryColor": "#114089",
    "secondaryColor": "#FFFFFF"
   },
@@ -8118,7 +8118,7 @@
    "leagueId": "fra.2",
    "leagueName": "Ligue 2",
    "countryCode": "FRA",
-   "crestURL": "https://fifauteam.com/images/teams/Annecy.webp",
+   "crestURL": "https://drop-assets.ea.com/images/3FvpTwkMvkMvmMpLiu5KT4/25a65264fa4a9b1d52255845fd711be3/l131447.png",
    "primaryColor": "#CC1904",
    "secondaryColor": "#FFFFFF"
   },
@@ -8186,7 +8186,7 @@
    "leagueId": "ger.3",
    "leagueName": "3. Liga",
    "countryCode": "GER",
-   "crestURL": "https://fifauteam.com/images/teams/Essen.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2Th6M66aaOL0T4IfzQVJq6/41a108c18b4a72239c21088883c0ad05/l526.png",
    "primaryColor": "#F00101",
    "secondaryColor": "#FFFFFF"
   },
@@ -8356,7 +8356,7 @@
    "leagueId": "ned.1",
    "leagueName": "Eredivisie",
    "countryCode": "NED",
-   "crestURL": "https://fifauteam.com/images/teams/Excelsior.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2HQ1qxjlK0W1QXgqMDWnFp/58ac25441a24c26663a1fab0d00289b1/l1971.png",
    "primaryColor": "#FA0013",
    "secondaryColor": "#FFFFFF"
   },
@@ -8373,7 +8373,7 @@
    "leagueId": "ned.1",
    "leagueName": "Eredivisie",
    "countryCode": "NED",
-   "crestURL": "https://fifauteam.com/images/teams/Volendam.webp",
+   "crestURL": "https://fifauteam.com/images/teams/small/Volendam.webp",
    "primaryColor": "#F76F00",
    "secondaryColor": "#FFFFFF"
   },
@@ -8560,7 +8560,7 @@
    "leagueId": "rou.1",
    "leagueName": "Liga I",
    "countryCode": "ROU",
-   "crestURL": "https://fifauteam.com/images/teams/Farul.webp",
+   "crestURL": "https://drop-assets.ea.com/images/50rGcaLNcamUQsLTnnFQ82/e89deaaa6b37443f87958324880e9fbf/l110075.png",
    "primaryColor": "#004995",
    "secondaryColor": "#FFFFFF"
   },
@@ -8594,7 +8594,7 @@
    "leagueId": "rou.1",
    "leagueName": "Liga I",
    "countryCode": "ROU",
-   "crestURL": "https://fifauteam.com/images/teams/Petrolul.webp",
+   "crestURL": "https://drop-assets.ea.com/images/2YdUXJC33lobt1ZylNSceC/ff0ca0ab4154dbc457377ab66f7547fc/l110078.png",
    "primaryColor": "#FAF803",
    "secondaryColor": "#101010"
   },
@@ -8628,7 +8628,7 @@
    "leagueId": "sau.1",
    "leagueName": "Saudi Pro League",
    "countryCode": "KSA",
-   "crestURL": "https://fifauteam.com/images/teams/Default.webp",
+   "crestURL": "https://drop-assets.ea.com/images/7IqGBxl8PYlu1rn8q6x9tg/639312891b00e113b42eeb1283925a2e/l112883.png",
    "primaryColor": null,
    "secondaryColor": null
   },
@@ -8849,7 +8849,7 @@
    "leagueId": "aus.1",
    "leagueName": "A-League",
    "countryCode": "AUS",
-   "crestURL": "https://fifauteam.com/images/teams/Auckland.webp",
+   "crestURL": "https://drop-assets.ea.com/images/898JOmXFEIUGZBmHqFrRt/07781d6e1a3b743d77c85d38d4f77998/l131739.png",
    "primaryColor": "#1104D6",
    "secondaryColor": "#FFFFFF"
   },
@@ -8951,7 +8951,7 @@
    "leagueId": "chn.1",
    "leagueName": "Chinese Super League",
    "countryCode": "CHN",
-   "crestURL": "https://fifauteam.com/images/teams/WuhanThreeTowns.webp",
+   "crestURL": "https://drop-assets.ea.com/images/5CMIb6XQJg96WtaoowbiW2/9513f7596deb805d8423f783f479ce22/l116361.png",
    "primaryColor": "#211D74",
    "secondaryColor": "#FFFFFF"
   },
@@ -8968,7 +8968,7 @@
    "leagueId": "chn.1",
    "leagueName": "Chinese Super League",
    "countryCode": "CHN",
-   "crestURL": "https://fifauteam.com/images/teams/Zhejiang.webp",
+   "crestURL": "https://drop-assets.ea.com/images/4quymQ8qVC9nYkaBI7mcvD/03915dc527cc522b59cc4c9ef6993300/l112163.png",
    "primaryColor": "#004935",
    "secondaryColor": "#FFFFFF"
   },
@@ -9495,7 +9495,7 @@
    "leagueId": "sui.1",
    "leagueName": "Super League (SUI)",
    "countryCode": "SUI",
-   "crestURL": "https://fifauteam.com/images/teams/Winterthur.webp",
+   "crestURL": "https://fifauteam.com/images/teams/small/Winterthur.webp",
    "primaryColor": "#A1293D",
    "secondaryColor": "#FFFFFF"
   },
@@ -9546,7 +9546,7 @@
    "leagueId": "esp.w1",
    "leagueName": "Liga F",
    "countryCode": "ESP",
-   "crestURL": "https://fifauteam.com/images/teams/Logrono.webp",
+   "crestURL": "https://fifauteam.com/images/teams/small/Logrono.webp",
    "primaryColor": "#9E1536",
    "secondaryColor": "#FFFFFF"
   },
@@ -10175,7 +10175,7 @@
    "leagueId": "swe.1",
    "leagueName": "Allsvenskan",
    "countryCode": "SWE",
-   "crestURL": "https://fifauteam.com/images/teams/Varnamo.webp",
+   "crestURL": "https://fifauteam.com/images/teams/small/Varnamo.webp",
    "primaryColor": "#0E51A1",
    "secondaryColor": "#FFFFFF"
   },
@@ -10266,7 +10266,7 @@
   },
   {
    "id": "chn.quingdao-hainiu",
-   "name": "Quingdao Hainiu",
+   "name": "Qingdao Hainiu",
    "kind": "club",
    "womens": false,
    "starRating": 1.0,
@@ -10651,7 +10651,7 @@
    "leagueId": "chn.1",
    "leagueName": "Chinese Super League",
    "countryCode": "CHN",
-   "crestURL": "https://fifauteam.com/images/teams/Hakka.webp",
+   "crestURL": "https://fifauteam.com/images/teams/small/Hakka.webp",
    "primaryColor": "#CA4009",
    "secondaryColor": "#FFFFFF"
   },

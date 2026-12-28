@@ -357,3 +357,34 @@ def test_sterrenbestand_noemt_voor_elke_club_zijn_basis():
         assert c["basis"] in ("ea-officieel", "in-game", "in-game-conflict", "ovr-gemeten", "model"), ea_id
         assert c["source"], ea_id
         assert 0.5 <= c["stars"] <= 5.0 and c["stars"] * 2 == int(c["stars"] * 2), ea_id
+
+
+def test_override_zet_naam_en_logo_maar_niet_het_id(tmp_path):
+    from build_teams import apply_overrides
+
+    ov = tmp_path / "o.json"
+    ov.write_text(json.dumps({"overrides": [
+        {"id": "x.fout", "name": "Goed", "crestURL": "https://voorbeeld.nl/goed.png"}]}))
+    teams = [{"id": "x.fout", "name": "Fout", "crestURL": "https://voorbeeld.nl/fout.png",
+              "starRating": 3.0, "squadRating": 70}]
+    apply_overrides(teams, ov)
+    assert teams[0] == {"id": "x.fout", "name": "Goed", "crestURL": "https://voorbeeld.nl/goed.png",
+                        "starRating": 3.0, "squadRating": 70}
+
+
+def test_verschillende_clubs_delen_geen_logo():
+    """Bij de bron stond Strasbourg met het logo van Cambridge United. Alleen
+    vrouwen- en beloftenteams mogen het logo van hun eigen club delen."""
+    from collections import defaultdict
+
+    mag = {frozenset({"FC Nantes", "Nantes"}), frozenset({"Levante", "Levante UD"}),
+           frozenset({"Deportivo Abanca", "Deportivo La Coruña"}),
+           frozenset({"Eibar", "SD Eibar"})}
+    for bestand in ("teams.json", "teams-fc27.json"):
+        teams = json.loads((ROOT / "data" / bestand).read_text(encoding="utf-8"))["teams"]
+        per_logo = defaultdict(set)
+        for t in teams:
+            naam = t["name"].removeprefix("1899 ").removeprefix("TSG ")
+            per_logo[t["crestURL"]].add(naam.removesuffix(" II").removesuffix(" B"))
+        dubbel = [n for n in per_logo.values() if len(n) > 1 and frozenset(n) not in mag]
+        assert not dubbel, f"{bestand}: {dubbel}"

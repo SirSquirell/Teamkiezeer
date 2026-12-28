@@ -147,3 +147,15 @@ test("pull zonder verschil geeft gelijke standDoc (geen push)", () => {
   const mist = EM.mergeStand({ matches: [mk(3), mk(1)], duos, deleted: [] }, remote);
   assert.notEqual(EM.standDoc(mist), EM.standDoc(remote));
 });
+
+test("nieuweLeagues zet een onbekende competitie aan en laat een uitgezette uit", () => {
+  const r = EM.nieuweLeagues({ whitelist: ["ned.1"], gezien: ["ned.1", "eng.1"] }, ["ned.1", "eng.1", "mex.1"]);
+  assert.deepEqual(r.whitelist, ["ned.1", "mex.1"]);
+  const later = EM.nieuweLeagues({ ...r, whitelist: ["ned.1"] }, ["ned.1", "eng.1", "mex.1"]);
+  assert.deepEqual(later.whitelist, ["ned.1"]);
+});
+
+test("nieuweLeagues geeft nooit een lege keuze", () => {
+  const r = EM.nieuweLeagues({ whitelist: [], gezien: ["ned.1"] }, ["ned.1"]);
+  assert.deepEqual(r.whitelist, ["ned.1"]);
+});

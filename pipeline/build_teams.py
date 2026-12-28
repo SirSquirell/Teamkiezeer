@@ -388,7 +388,8 @@ def dominant_colors(teams, skip: bool):
 
 def apply_overrides(teams, path: Path | None = None):
     """Pas handmatige correcties uit pipeline/overrides.json toe (sterren zijn
-    leidend, squadRating mag ook). Draait vóór de audit zodat gecorrigeerde
+    leidend; squadRating, name en crestURL mogen ook). Het id blijft altijd wat
+    de bron maakte, zodat gespeelde matches hun club terugvinden. Draait vóór de audit zodat gecorrigeerde
     waarden dezelfde invarianten moeten halen als gescrapete."""
     path = path or ROOT / "pipeline" / "overrides.json"
     if not path.exists():
@@ -401,7 +402,7 @@ def apply_overrides(teams, path: Path | None = None):
             log(f"OVERRIDE WARN: '{o['id']}' niet in dataset — team weg of id gewijzigd; "
                 "regel bijwerken of verwijderen")
             continue
-        for field in ("starRating", "squadRating"):
+        for field in ("starRating", "squadRating", "name", "crestURL"):
             want = o.get(field)
             if want is None:
                 continue

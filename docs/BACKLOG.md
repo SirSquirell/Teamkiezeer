@@ -536,4 +536,27 @@ krijgen over http: `connect-src https:` blokkeert daar het ophalen van de
 dataset, en dat staat los van deze wijziging. `pytest` 25 groen, `node --test`
 18 groen, op 11 november.
 
-**Volgend vrij nummer: TK-24**
+## TK-24 Stijl van prulwerk.nl en datasetcontrole
+
+*(gebouwd, 0.05.0)*
+
+**Waarom.** Even Match was nog donker met cyaan, terwijl prulwerk.nl sinds
+21 december groen is. Bij de controle van de dataset bleken logo's, namen en de
+standaardkeuze van competities niet te kloppen.
+
+**Scope / niet in scope.** In scope: de webapp in de nieuwe stijl, de echte
+clublogo's op de kaarten, en de herstelde data (zie
+`docs/data-audit-fc27.md`). Niet in scope: de iOS-app in de nieuwe stijl.
+
+**Acceptatiecriteria.**
+- [x] Elk logo-adres in beide datasets geeft een plaatje terug.
+- [x] Twee verschillende clubs delen geen logo (test in `pipeline/tests`).
+- [x] Een nieuwe competitie staat aan, een zelf uitgezette blijft uit (`test/engine.test.js`).
+- [x] Geen overflow op 320, 390 en 1280px; offline opent de app met FC 27.
+
+**Afhankelijkheden.** Geen. De schermafdruk op prulwerk.nl gaat mee.
+
+**Test.** `python -m pytest pipeline/tests -q`, `node --test`, en doorklikken in
+headless Chromium: loten, eindmatch, score, stand, filters.
+
+**Volgend vrij nummer: TK-25**
