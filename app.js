@@ -30,7 +30,7 @@ const store = {
   del(k){ try{ localStorage.removeItem(k); }catch{} },
 };
 
-const APP_VERSION = "0.05.0";   // bump bij elke release; historie in CHANGELOG.md
+const APP_VERSION = "0.05.1";   // bump bij elke release; historie in CHANGELOG.md
 
 const DEFAULT_WHITELIST = DATA.leagues.map(l => l.id);   // klantwens: alles standaard aan
 const defaults = () => ({ cooldown:6, pinned:4, kind:"mixed", womens:false,
@@ -729,8 +729,10 @@ $("rollToggle").addEventListener("click", () => {
 /* beheer */
 $("duoA").value = duos.a; $("duoB").value = duos.b;
 const onDuo = () => {
-  duos.a = ($("duoA").value || "Duo 1").slice(0, 14);
-  duos.b = ($("duoB").value || "Duo 2").slice(0, 14);
+  // normDuos en sync.php weigeren < en >; zonder dit zijn bij herladen beide namen weg.
+  const naam = (id, anders) => ($(id).value.replace(/[<>]/g, "") || anders).slice(0, 14);
+  duos.a = $("duoA").value = naam("duoA", "Duo 1");
+  duos.b = $("duoB").value = naam("duoB", "Duo 2");
   saveDuos(); renderStand(); renderFinal();
   const A = $("cardA").querySelector(".duoname"), B = $("cardB").querySelector(".duoname");
   if (A) A.textContent = duos.a; if (B) B.textContent = duos.b;
@@ -781,7 +783,7 @@ function lockScroll(on){
     document.body.style.position = "fixed";
     document.body.style.top = -scrollY + "px";
     document.body.style.width = "100%";
-  } else {
+  } else if (document.body.style.position === "fixed"){
     document.body.style.position = ""; document.body.style.top = ""; document.body.style.width = "";
     window.scrollTo(0, scrollY);
   }
@@ -905,6 +907,10 @@ let drawLabel = null;
 let loadSeq = 0;   // alleen het antwoord op de laatste keuze mag DATA zetten
 async function loadGame(id){
   const seq = ++loadSeq;
+  // Een lopende ceremonie en een liggende loting horen bij de oude set. Breek ze
+  // af: de kaarten worden hieronder vervangen, en anders blijft de knop hangen.
+  gen++; running = false; settled = null; setSpinning(false);
+  $("fair").classList.remove("show"); $("pickRow").hidden = true; $("vs").classList.remove("show");
   const draw = $("draw");
   if (draw.textContent !== "Data laden") drawLabel = draw.textContent;   // een eerdere, nog lopende aanroep heeft de tekst al vervangen
   const label = drawLabel;
@@ -952,7 +958,10 @@ loadGame(rules.game);
 syncPull();
 if (isRail()) { $("sheetStand").hidden = false; }
 addEventListener("resize", () => {
-  if (isRail()){ $("sheetStand").hidden = false; $("scrimStand").hidden = true; lockScroll(false); }
+  if (isRail()){
+    $("sheetStand").hidden = false; $("scrimStand").hidden = true;
+    if (!openSheets().length) lockScroll(false);   // een open sheet houdt de pagina vast
+  }
 });
 
 /* ── offline ─────────────────────────────────────────────────────────

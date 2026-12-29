@@ -5,6 +5,14 @@ fixes. De webapp toont zijn versie onderin de Filters-sheet; de iOS-app
 volgt hetzelfde nummer via `MARKETING_VERSION` in het Xcode-project.
 Releasen = versie bumpen op beide plekken + regel hieronder + push naar main.
 
+## 0.05.1 — 2026-12-29
+
+- **Van titel wisselen tijdens een loting** liet de Draw-knop vastlopen op "Overslaan" tot
+  je herlaadde. Een lopende loting breekt nu af, en het oordeel van de oude set verdwijnt mee.
+- **Op een breed scherm sprong de pagina naar boven** zodra het venster van grootte veranderde.
+- **Een duonaam met < of >** wiste na herladen beide namen en liet de sync falen. Die
+  tekens gaan er nu bij het invoeren uit. Alleen de webapp.
+
 ## 0.05.0 — 2026-12-28
 
 - **Nieuwe stijl, die van prulwerk.nl.** Lichtgroen, Plus Jakarta Sans en Grogg die
