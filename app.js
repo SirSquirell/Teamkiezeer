@@ -781,7 +781,7 @@ function lockScroll(on){
     document.body.style.position = "fixed";
     document.body.style.top = -scrollY + "px";
     document.body.style.width = "100%";
-  } else {
+  } else if (document.body.style.position === "fixed"){
     document.body.style.position = ""; document.body.style.top = ""; document.body.style.width = "";
     window.scrollTo(0, scrollY);
   }
@@ -956,7 +956,10 @@ loadGame(rules.game);
 syncPull();
 if (isRail()) { $("sheetStand").hidden = false; }
 addEventListener("resize", () => {
-  if (isRail()){ $("sheetStand").hidden = false; $("scrimStand").hidden = true; lockScroll(false); }
+  if (isRail()){
+    $("sheetStand").hidden = false; $("scrimStand").hidden = true;
+    if (!openSheets().length) lockScroll(false);   // een open sheet houdt de pagina vast
+  }
 });
 
 /* ── offline ─────────────────────────────────────────────────────────
