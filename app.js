@@ -729,8 +729,10 @@ $("rollToggle").addEventListener("click", () => {
 /* beheer */
 $("duoA").value = duos.a; $("duoB").value = duos.b;
 const onDuo = () => {
-  duos.a = ($("duoA").value || "Duo 1").slice(0, 14);
-  duos.b = ($("duoB").value || "Duo 2").slice(0, 14);
+  // normDuos en sync.php weigeren < en >; zonder dit zijn bij herladen beide namen weg.
+  const naam = (id, anders) => ($(id).value.replace(/[<>]/g, "") || anders).slice(0, 14);
+  duos.a = $("duoA").value = naam("duoA", "Duo 1");
+  duos.b = $("duoB").value = naam("duoB", "Duo 2");
   saveDuos(); renderStand(); renderFinal();
   const A = $("cardA").querySelector(".duoname"), B = $("cardB").querySelector(".duoname");
   if (A) A.textContent = duos.a; if (B) B.textContent = duos.b;
