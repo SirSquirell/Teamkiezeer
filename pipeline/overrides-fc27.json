@@ -57,6 +57,13 @@
       "reason": "EA laat de letter met accent weg ('BK Hcken')",
       "source": "https://www.ea.com/games/ea-sports-fc/ratings",
       "checked": "2026-12-28"
+    },
+    {
+      "id": "por.nacional",
+      "name": "CD Nacional",
+      "reason": "EA noemt zowel CD Nacional (Madeira) als Club Nacional (Uruguay, Libertadores) 'Nacional'; zo zijn ze uit elkaar te houden",
+      "source": "https://www.ea.com/games/ea-sports-fc/ratings",
+      "checked": "2026-12-29"
     }
   ]
 }

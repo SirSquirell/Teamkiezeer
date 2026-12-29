@@ -55,3 +55,14 @@ Alle 805 teams in FC 27 en 705 in FC 26 nagelopen.
 - **Sterren FC 27:** gelijk aan `stars-fc27.json`. Vier teams wijken bewust af van de sterrengrens, met een in-game of EA-bron: VfL Wolfsburg, Bayern (v), Atlético (v) en Washington Spirit (v).
 - **Ratings FC 27:** gemiddeld 0,4 punt verschil met de wekelijkse meting op EA's spelersratings. Alleen in de Liga MX loopt het op tot 3 à 4 punten (Tigres, Santos Laguna, Monterrey, León); daar gelden de sterren uit de game.
 - **FC 26:** 29 clubs hebben geen squad rating en kunnen dus nooit vallen. De bron levert hem niet.
+
+## Controle 2026-12-29
+
+Sinds 28 december veranderde alleen de tijdstempel van de datasets. Structuur in orde: geen dubbele ids, elk team heeft een logo, elke FC 27-club een league en een squad rating.
+
+- **Twee keer "Nacional":** EA noemt CD Nacional (Madeira, Primeira Liga) en Club Nacional (Uruguay, Libertadores) allebei "Nacional", met allebei 3★. Portugal heet nu "CD Nacional" via `pipeline/overrides-fc27.json`; het id blijft `por.nacional`.
+- **Sterren tegen het nieuwe model** (`pipeline/team_rating.py`, EA-selecties van 14 november): 23 van de 433 `model`-clubs krijgen daar een andere ster dan nu, allemaal een halve ster en allemaal binnen een halve OVR van de grens (Lincoln City, Notts County, Port Vale, Saint-Malo …). Beide modellen zitten gemiddeld 0,5 OVR naast de echte waarde, dus geen reden om te wisselen; die clubs zijn het eerst aan de beurt voor een meting. Bij de gemeten clubs wint de meting bewust.
+- **Meting om na te lopen:** Inter Miami staat gemeten op 73 (3,5★), het model geeft 75 (4★); Académico de Viseu 67 tegen 64,8, maar dat blijft 2,5★. Beide bronnen (cmtracker, fctoolshub) zijn automatisch niet meer bereikbaar, dus alleen met een in-game check.
+- **Celta Fortuna** heeft bij EA maar 10 spelers; de `model`-ster (2★) rust op een onvolledig elftal.
+- **Vorm:** nog steeds één meting (14 november); EA heeft zijn ratingsite sinds de release niet bijgewerkt. Herbeoordeling half januari.
+- **Bekend en nog open:** de iOS-app laadt alleen FC 26 (TK-20), FC 27 heeft geen vrouwenlandenteams, en in FC 26 kunnen 29 clubs zonder squad rating en league nooit vallen.
