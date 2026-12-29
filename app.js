@@ -905,6 +905,10 @@ let drawLabel = null;
 let loadSeq = 0;   // alleen het antwoord op de laatste keuze mag DATA zetten
 async function loadGame(id){
   const seq = ++loadSeq;
+  // Een lopende ceremonie en een liggende loting horen bij de oude set. Breek ze
+  // af: de kaarten worden hieronder vervangen, en anders blijft de knop hangen.
+  gen++; running = false; settled = null; setSpinning(false);
+  $("fair").classList.remove("show"); $("pickRow").hidden = true; $("vs").classList.remove("show");
   const draw = $("draw");
   if (draw.textContent !== "Data laden") drawLabel = draw.textContent;   // een eerdere, nog lopende aanroep heeft de tekst al vervangen
   const label = drawLabel;
