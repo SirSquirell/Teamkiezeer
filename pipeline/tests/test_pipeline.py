@@ -236,6 +236,20 @@ def test_app_kent_dezelfde_titels_als_de_pipeline():
         assert (ROOT / "data" / bestand).exists(), f"{bestand} staat niet in data/"
 
 
+def test_ios_kent_dezelfde_titels_als_de_pipeline():
+    """De iOS-app heeft een eigen titellijst (GameTitle.swift) met per titel een
+    meegeleverde snapshot. Uit de pas lopen = een 404 of een lege app offline."""
+    import re
+
+    doc = json.loads((ROOT / "pipeline" / "games.json").read_text(encoding="utf-8"))
+    swift = (ROOT / "app" / "TeamkiezeerKit" / "Sources" / "TeamkiezeerKit" / "GameTitle.swift").read_text(encoding="utf-8")
+    titels = re.findall(r'id: "([^"]+)", label: "[^"]+", file: "([^"]+)", bundledResource: "([^"]+)"', swift)
+    assert {gid for gid, _, _ in titels} == set(doc["games"])
+    for gid, bestand, bundled in titels:
+        assert bestand == doc["games"][gid]["out"].removeprefix("data/")
+        assert (ROOT / "app" / "Teamkiezeer" / "Resources" / f"{bundled}.json").exists(), bundled
+
+
 def test_fc27_overrides_wijzen_naar_bestaande_teams():
     """Een override op een id dat niet bestaat doet stil niets. De build
     waarschuwt, maar een test die faalt is beter dan een regel logtekst."""

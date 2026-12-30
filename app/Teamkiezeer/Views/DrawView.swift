@@ -43,6 +43,7 @@ struct DrawView: View {
             if rules == nil {
                 rules = RulesModel.fetchOrCreate(in: context, defaultWhitelist: store.defaultWhitelist)
             }
+            rules?.enable(store.takeUnseenLeagues())
         }
     }
 

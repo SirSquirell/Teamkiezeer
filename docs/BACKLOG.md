@@ -429,7 +429,7 @@ in-game check is de bedoeling.
 
 ## TK-20 iOS-app: FC 27 erbij of expliciet bevroren op FC 26
 
-*open, beslissing eigenaar*
+*gedaan in 0.06.0: eigenaar koos "erbij" (2026-12-30)*
 
 **Waarom.** De webapp staat sinds 0.04.0 standaard op FC 27 met een eigen
 dataset; de iOS-app leest alleen `data/teams.json` (FC 26, `TeamStore.swift`
@@ -445,8 +445,8 @@ compleet is (TK-08). Niet in scope: App Store, nieuwe features in de
 iOS-app.
 
 **Acceptatiecriteria.**
-- [ ] De eigenaar heeft gekozen en de keuze staat in dit kopje.
-- [ ] Bij "erbij": `swift test` dekt de titelkeuze en `bundled-teams.json` is er per titel.
+- [x] De eigenaar heeft gekozen en de keuze staat in dit kopje.
+- [x] Bij "erbij": `swift test` dekt de titelkeuze en `bundled-teams.json` is er per titel.
 - [ ] Bij "bevroren": README en CHANGELOG zeggen het, met de voorwaarde waarop het eindigt.
 
 **Afhankelijkheden.** TK-08 (echte FC 27-data) bepaalt of de keuze de
