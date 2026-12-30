@@ -27,12 +27,30 @@ struct RulesView: View {
             if rules == nil {
                 rules = RulesModel.fetchOrCreate(in: context, defaultWhitelist: store.defaultWhitelist)
             }
+            rules?.enable(store.takeUnseenLeagues())
         }
     }
 
     private func form(_ rules: RulesModel) -> some View {
         @Bindable var rules = rules
         return List {
+            Section {
+                Picker("Spel", selection: Binding(
+                    get: { store.game.id },
+                    set: { switchGame(to: $0, rules: rules) }
+                )) {
+                    ForEach(GameTitle.all) { title in
+                        Text(title.label).tag(title.id)
+                    }
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text("Spel")
+            } footer: {
+                Text("Wisselen laadt de sterren en teams van die titel.")
+            }
+            .listRowBackground(Theme.surface)
+
             Section("Sterren") {
                 starPicker(rules)
             }
@@ -84,6 +102,17 @@ struct RulesView: View {
             .listRowBackground(Theme.surface)
         }
         .tint(Theme.accent)
+    }
+
+    // MARK: - Titel
+
+    private func switchGame(to id: String, rules: RulesModel) {
+        store.select(GameTitle.byId(id))
+        rules.enable(store.takeUnseenLeagues())
+        Task {
+            await store.refresh()
+            rules.enable(store.takeUnseenLeagues())
+        }
     }
 
     // MARK: - Sterren

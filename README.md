@@ -59,10 +59,11 @@ rechtermuisklik op "Even Match.app" → **Open** → nogmaals *Open*
 Vernieuw af en toe de ingebouwde offline-snapshot:
 
 ```
+cp data/teams-fc27.json app/Teamkiezeer/Resources/bundled-teams-fc27.json
 cp data/teams.json app/Teamkiezeer/Resources/bundled-teams.json
 ```
 
-De iOS-app leest alleen `data/teams.json` (FC 26); zie TK-20.
+De iOS-app heeft dezelfde titelkeuze als de webapp (Regels → Spel), standaard FC 27.
 
 ## Onderhoud
 

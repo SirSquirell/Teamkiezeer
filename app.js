@@ -30,7 +30,7 @@ const store = {
   del(k){ try{ localStorage.removeItem(k); }catch{} },
 };
 
-const APP_VERSION = "0.05.1";   // bump bij elke release; historie in CHANGELOG.md
+const APP_VERSION = "0.06.0";   // bump bij elke release; historie in CHANGELOG.md
 
 const DEFAULT_WHITELIST = DATA.leagues.map(l => l.id);   // klantwens: alles standaard aan
 const defaults = () => ({ cooldown:6, pinned:4, kind:"mixed", womens:false,

@@ -30,6 +30,13 @@ final class RulesModel {
         )
     }
 
+    /// Zet leagues aan zonder dubbelen; voor competities die het toestel nog niet kende.
+    func enable(_ leagueIds: [String]) {
+        for id in leagueIds where !leagueWhitelist.contains(id) {
+            leagueWhitelist.append(id)
+        }
+    }
+
     static func fetchOrCreate(in context: ModelContext, defaultWhitelist: [String]) -> RulesModel {
         if let existing = try? context.fetch(FetchDescriptor<RulesModel>()).first {
             return existing

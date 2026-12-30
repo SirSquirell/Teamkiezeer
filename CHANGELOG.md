@@ -5,6 +5,15 @@ fixes. De webapp toont zijn versie onderin de Filters-sheet; de iOS-app
 volgt hetzelfde nummer via `MARKETING_VERSION` in het Xcode-project.
 Releasen = versie bumpen op beide plekken + regel hieronder + push naar main.
 
+## 0.06.0 — 2026-12-30
+
+- **FC 27 in de iOS-app.** De app las alleen de FC 26-set. Nu staat er onder Regels een
+  titelkeuze, standaard FC 27, met per titel een eigen offline snapshot en cache. Wie de
+  app al had krijgt de competities die alleen FC 27 heeft (Liga MX, Libertadores, WSL …)
+  er meteen bij; wat je zelf uitzette blijft uit.
+- **Twee keer "Nacional" in FC 27.** De club uit Madeira heet nu CD Nacional, zodat hij
+  niet meer te verwarren is met Club Nacional uit Uruguay.
+
 ## 0.05.1 — 2026-12-29
 
 - **Van titel wisselen tijdens een loting** liet de Draw-knop vastlopen op "Overslaan" tot
